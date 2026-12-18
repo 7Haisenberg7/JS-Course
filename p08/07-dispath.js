@@ -18,3 +18,4 @@
     const result = document.querySelector('[data-id="2"] .qty').textContent;
     console.assert(result === '2', 'ожидали 2, получили', result);
     console.log('тест пройден:', result === '2');
+    
