@@ -30,3 +30,11 @@
     function getReviews(id) {
     return new Promise((resolve) => getReviewsCb(id, (e, list) => resolve(list)));
 }
+function searchProducts(query) {
+    const ms = query.length === 1 ? 300 : 100;
+    return new Promise((resolve) => setTimeout(() => {
+        const q = query.toLowerCase();
+        resolve(DB.products.filter((p) => p.name.toLowerCase().includes(q)).map((p) => p.name));
+    }, ms));
+}
+
