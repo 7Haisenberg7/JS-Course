@@ -46,4 +46,13 @@ function searchProducts(query) {
         hasMore: page * size < all.length,
     }), 100));
 }
+    function getSimilarCb(id, callback) {
+    setTimeout(() => {
+        if (id % 2 === 0) {
+            return callback(new Error(`Ошибка сервера: похожие товары для чётного id=${id} недоступны`));
+        }
+        const similar = DB.products.filter((p) => p.id !== id);
+        callback(null, similar);
+    }, 100);
+}
 
