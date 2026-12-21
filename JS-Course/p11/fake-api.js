@@ -37,4 +37,13 @@ function searchProducts(query) {
         resolve(DB.products.filter((p) => p.name.toLowerCase().includes(q)).map((p) => p.name));
     }, ms));
 }
+    function getPage(page) {
+    const all = ['Клавиатура', 'Мышь', 'Монитор', 'Колонки', 'Веб-камера', 'Коврик'];
+    const size = 2;
+    return new Promise((resolve) => setTimeout(() => resolve({
+        page,
+        items: all.slice((page - 1) * size, page * size),
+        hasMore: page * size < all.length,
+    }), 100));
+}
 
