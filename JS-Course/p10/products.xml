@@ -1,0 +1,13 @@
+    <?xml version="1.0" encoding="UTF-8"?>
+<catalog supplier="ООО Периферия" date="2026-10-31">
+    <product id="7" category="keyboards">
+        <name>Клавиатура K-120</name>
+        <price currency="RUB">1250.50</price>
+        <stock>12</stock>
+    </product>
+    <product id="12" category="mice">
+        <name>Мышь M-90</name>
+        <price currency="RUB">790</price>
+        <stock>0</stock>
+    </product>
+</catalog>
