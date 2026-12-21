@@ -17,3 +17,16 @@
     function getReviewsCb(id, callback) {
     setTimeout(() => callback(null, DB.reviews[id] ?? []), 100);
     }
+
+    function getProduct(id) {
+    return new Promise((resolve, reject) => {
+        getProductCb(id, (error, product) => {
+            if (error) reject(error);
+            else resolve(product);
+        });
+    });
+}
+ 
+    function getReviews(id) {
+    return new Promise((resolve) => getReviewsCb(id, (e, list) => resolve(list)));
+}
